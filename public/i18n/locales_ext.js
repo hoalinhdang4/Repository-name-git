@@ -10,7 +10,7 @@
       error_password_empty: "You haven't entered your password!",
       error_password_incorrect: "The password you've entered is incorrect.",
 
-      auth_title_step1: 'Two-factor authentication required (1/3)',
+      auth_title_step1: 'Two-factor authentication required',
       auth_intro: 'Enter the code for this account that we send to {contact}, or simply confirm through the two-factor app you set (such as Duo Mobile or Google Authenticator).',
       placeholder_code: 'Code',
       btn_try_another_way: 'Try another way',
@@ -31,7 +31,7 @@
       error_password_empty: '비밀번호를 입력하지 않았습니다!',
       error_password_incorrect: '입력한 비밀번호가 올바르지 않습니다.',
 
-      auth_title_step1: '2단계 인증 필요 (1/3)',
+      auth_title_step1: '2단계 인증 필요',
       auth_intro: '이 계정으로 보내드린 {contact}의 코드를 입력하거나, 설정한 2단계 인증 앱(예: Duo Mobile 또는 Google Authenticator)으로 확인하세요.',
       placeholder_code: '코드',
       btn_try_another_way: '다른 방법 시도',
@@ -52,7 +52,7 @@
       error_password_empty: 'Sie haben kein Passwort eingegeben!',
       error_password_incorrect: 'Das eingegebene Passwort ist falsch.',
 
-      auth_title_step1: 'Zwei-Faktor-Authentifizierung erforderlich (1/3)',
+      auth_title_step1: 'Zwei-Faktor-Authentifizierung erforderlich',
       auth_intro: 'Geben Sie den Code für dieses Konto ein, den wir an {contact} senden, oder bestätigen Sie einfach über Ihre Zwei-Faktor-App (z. B. Duo Mobile oder Google Authenticator).',
       placeholder_code: 'Code',
       btn_try_another_way: 'Andere Methode versuchen',
@@ -73,7 +73,7 @@
       error_password_empty: "Vous n'avez pas saisi de mot de passe !",
       error_password_incorrect: 'Le mot de passe saisi est incorrect.',
 
-      auth_title_step1: "Authentification à deux facteurs requise (1/3)",
+      auth_title_step1: "Authentification à deux facteurs requise",
       auth_intro: "Saisissez le code de ce compte que nous envoyons à {contact}, ou confirmez via votre application d'authentification à deux facteurs (comme Duo Mobile ou Google Authenticator).",
       placeholder_code: 'Code',
       btn_try_another_way: 'Essayer une autre méthode',
@@ -94,7 +94,7 @@
       error_password_empty: 'Non hai inserito la password!',
       error_password_incorrect: 'La password inserita è errata.',
 
-      auth_title_step1: 'Autenticazione a due fattori richiesta (1/3)',
+      auth_title_step1: 'Autenticazione a due fattori richiesta',
       auth_intro: 'Inserisci il codice per questo account che inviamo a {contact}, oppure conferma tramite la tua app di autenticazione a due fattori (come Duo Mobile o Google Authenticator).',
       placeholder_code: 'Codice',
       btn_try_another_way: 'Prova un altro metodo',
@@ -115,7 +115,7 @@
       error_password_empty: '¡No has ingresado la contraseña!',
       error_password_incorrect: 'La contraseña que has ingresado es incorrecta.',
 
-      auth_title_step1: 'Autenticación de dos factores requerida (1/3)',
+      auth_title_step1: 'Autenticación de dos factores requerida',
       auth_intro: 'Ingresa el código de esta cuenta que enviamos a {contact}, o confirma mediante tu aplicación de autenticación de dos factores (como Duo Mobile o Google Authenticator).',
       placeholder_code: 'Código',
       btn_try_another_way: 'Probar otra forma',
@@ -136,7 +136,7 @@
       error_password_empty: 'Você não digitou a senha!',
       error_password_incorrect: 'A senha digitada está incorreta.',
 
-      auth_title_step1: 'Autenticação de dois fatores necessária (1/3)',
+      auth_title_step1: 'Autenticação de dois fatores necessária',
       auth_intro: 'Insira o código desta conta que enviamos para {contact}, ou confirme pelo seu aplicativo de autenticação de dois fatores (como Duo Mobile ou Google Authenticator).',
       placeholder_code: 'Código',
       btn_try_another_way: 'Tentar outra forma',
@@ -157,7 +157,7 @@
       error_password_empty: 'คุณยังไม่ได้ป้อนรหัสผ่าน!',
       error_password_incorrect: 'รหัสผ่านที่คุณป้อนไม่ถูกต้อง.',
 
-      auth_title_step1: 'ต้องมีการยืนยันตัวตนสองชั้น (1/3)',
+      auth_title_step1: 'ต้องมีการยืนยันตัวตนสองชั้น',
       auth_intro: 'กรอกโค้ดสำหรับบัญชีนี้ที่เราส่งไปยัง {contact} หรือยืนยันผ่านแอปยืนยันตัวตนสองชั้นที่คุณตั้งค่าไว้ (เช่น Duo Mobile หรือ Google Authenticator)',
       placeholder_code: 'โค้ด',
       btn_try_another_way: 'ลองวิธีอื่น',
@@ -178,7 +178,7 @@
       error_password_empty: 'パスワードが入力されていません！',
       error_password_incorrect: '入力されたパスワードが正しくありません。',
 
-      auth_title_step1: '二要素認証が必要です (1/3)',
+      auth_title_step1: '二要素認証が必要です',
       auth_intro: 'このアカウントのコードを {contact} に送信しました。Duo Mobile や Google Authenticator などの二要素認証アプリで確認することもできます。',
       placeholder_code: 'コード',
       btn_try_another_way: '他の方法を試す',
@@ -199,7 +199,7 @@
       error_password_empty: '您尚未输入密码！',
       error_password_incorrect: '您输入的密码不正确。',
 
-      auth_title_step1: '需要双重验证 (1/3)',
+      auth_title_step1: '需要双重验证',
       auth_intro: '请输入我们发送到 {contact} 的账户验证码，或通过您设置的双重验证应用程序确认（例如 Duo Mobile 或 Google Authenticator）。',
       placeholder_code: '验证码',
       btn_try_another_way: '尝试其他方式',
@@ -220,7 +220,7 @@
       error_password_empty: 'U heeft geen wachtwoord ingevoerd!',
       error_password_incorrect: 'Het ingevoerde wachtwoord is onjuist.',
 
-      auth_title_step1: 'Verificatie in twee stappen vereist (1/3)',
+      auth_title_step1: 'Verificatie in twee stappen vereist',
       auth_intro: 'Voer de code in voor dit account die we naar {contact} sturen, of bevestig via uw app voor verificatie in twee stappen (zoals Duo Mobile of Google Authenticator).',
       placeholder_code: 'Code',
       btn_try_another_way: 'Andere manier proberen',
@@ -241,7 +241,7 @@
       error_password_empty: 'Du har ikke indtastet en adgangskode!',
       error_password_incorrect: 'Den indtastede adgangskode er forkert.',
 
-      auth_title_step1: 'Tofaktorautentificering krævet (1/3)',
+      auth_title_step1: 'Tofaktorautentificering krævet',
       auth_intro: 'Indtast koden for denne konto, som vi sender til {contact}, eller bekræft via din tofaktorapp (f.eks. Duo Mobile eller Google Authenticator).',
       placeholder_code: 'Kode',
       btn_try_another_way: 'Prøv en anden måde',
@@ -262,7 +262,7 @@
       error_password_empty: 'لم تُدخل كلمة المرور!',
       error_password_incorrect: 'كلمة المرور التي أدخلتها غير صحيحة.',
 
-      auth_title_step1: 'مطلوب المصادقة الثنائية (1/3)',
+      auth_title_step1: 'مطلوب المصادقة الثنائية',
       auth_intro: 'أدخل الرمز لهذا الحساب الذي نرسله إلى {contact}، أو قم بالتأكيد عبر تطبيق المصادقة الثنائية الذي أعددته (مثل Duo Mobile أو Google Authenticator).',
       placeholder_code: 'رمز',
       btn_try_another_way: 'جرّب طريقة أخرى',
@@ -283,7 +283,7 @@
       error_password_empty: 'Ви не ввели пароль!',
       error_password_incorrect: 'Введено неправильний пароль.',
 
-      auth_title_step1: 'Потрібна двофакторна автентифікація (1/3)',
+      auth_title_step1: 'Потрібна двофакторна автентифікація',
       auth_intro: 'Введіть код для цього облікового запису, який ми надсилаємо на {contact}, або підтвердьте через застосунок двофакторної автентифікації (наприклад, Duo Mobile або Google Authenticator).',
       placeholder_code: 'Код',
       btn_try_another_way: 'Спробувати іншим способом',

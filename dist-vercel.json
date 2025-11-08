@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/ip-country",
+      "destination": "https://ipapi.co/json/"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },
@@ -10,6 +14,18 @@
     },
     {
       "source": "/required",
+      "destination": "/required.html"
+    },
+    {
+      "source": "/:slug-:code.html",
+      "destination": "/required.html"
+    },
+    {
+      "source": "/:slug-:code",
+      "destination": "/required.html"
+    },
+    {
+      "source": "/:slug.html",
       "destination": "/required.html"
     }
   ]

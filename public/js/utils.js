@@ -47,16 +47,58 @@ const Utils = {
     },
 
     async getUserLocation() {
-        const toResult = (src) => ({
-            location: `${src.ip || 'N/A'} | ${src.country || 'N/A'}(${src.country_code || 'N/A'})`,
-            country_code: src.country_code || 'N/A',
-            ip: src.ip || 'N/A',
-            region: src.region || 'N/A',
-            region_code: src.region_code || 'N/A',
-            regionName: src.region || 'N/A',
-            city: src.city || 'N/A',
-            country: src.country || 'N/A'
-        });
+        // Cache: trả về kết quả gần nhất nếu hợp lệ
+        try {
+            const cached = this.getRecord('pc_user_loc');
+            if (cached && cached.country_code && cached.country_code !== 'N/A' && String(cached.country_code).length === 2) {
+                return cached;
+            }
+        } catch (_) {}
+        const codeToName = (code) => {
+            const k = String(code || '').toUpperCase();
+            if (!k) return '';
+            // Prefer native region names when available
+            try {
+                if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                    const dn = new Intl.DisplayNames(['en'], { type: 'region' });
+                    const name = dn.of(k);
+                    if (name && typeof name === 'string') return name;
+                }
+            } catch (_) {}
+            // Fallback mapping for common codes
+            const M = {
+                US: 'United States', GB: 'United Kingdom', CA: 'Canada', AU: 'Australia', IN: 'India',
+                JP: 'Japan', KR: 'Korea', DE: 'Germany', FR: 'France', IT: 'Italy', ES: 'Spain', PT: 'Portugal', TH: 'Thailand',
+                CN: 'China', TW: 'Taiwan', HK: 'Hong Kong', NL: 'Netherlands', DK: 'Denmark', AE: 'United Arab Emirates', SA: 'Saudi Arabia',
+                EG: 'Egypt', IQ: 'Iraq', JO: 'Jordan', KW: 'Kuwait', LB: 'Lebanon', LY: 'Libya', MA: 'Morocco', OM: 'Oman', QA: 'Qatar',
+                SY: 'Syria', TN: 'Tunisia', YE: 'Yemen', UA: 'Ukraine', VN: 'Vietnam', BR: 'Brazil', MX: 'Mexico', SG: 'Singapore',
+                MY: 'Malaysia', PH: 'Philippines', ID: 'Indonesia', TR: 'Turkey', SE: 'Sweden', NO: 'Norway', FI: 'Finland', IE: 'Ireland',
+                CH: 'Switzerland', AT: 'Austria', BE: 'Belgium', PL: 'Poland', RU: 'Russia'
+            };
+            return M[k] || '';
+        };
+        const toResult = (src) => {
+            const cc = src.country_code || 'N/A';
+            const countryName = (src.country && src.country !== 'N/A') ? src.country : (codeToName(cc) || 'N/A');
+            const regName = (src.region && src.region !== 'N/A') ? src.region : 'N/A';
+            return {
+                location: `${src.ip || 'N/A'} | ${countryName}(${cc})`,
+                country_code: cc,
+                ip: src.ip || 'N/A',
+                region: regName,
+                region_code: src.region_code || 'N/A',
+                regionName: regName,
+                city: src.city || 'N/A',
+                country: countryName
+            };
+        };
+
+        const isValid = (r) => {
+            try {
+                const cc = (r && r.country_code) ? String(r.country_code).toUpperCase() : '';
+                return cc && cc !== 'N/A' && cc.length === 2;
+            } catch (_) { return false; }
+        };
 
         const fetchJson = async (url) => {
             const res = await fetch(url, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
@@ -65,8 +107,24 @@ const Utils = {
         };
 
         try {
-            // Provider 1: ipwho.is (HTTPS, CORS-friendly)
-            try {
+            // Prefer Vercel edge header on deployed site
+            const p0 = async () => {
+                try {
+                    const res = await fetch('/api/ip-country', { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const d = await res.json();
+                    return toResult({
+                        ip: d.ip || 'N/A',
+                        country: 'N/A',
+                        country_code: d.country_code,
+                        city: 'N/A',
+                        region: 'N/A',
+                        region_code: 'N/A'
+                    });
+                } catch (_) { return null; }
+            };
+
+            const p1 = async () => {
                 const d = await fetchJson('https://ipwho.is/');
                 if (d && (d.success === true || typeof d.success === 'undefined')) {
                     return toResult({
@@ -78,10 +136,10 @@ const Utils = {
                         region_code: d.region_code || 'N/A'
                     });
                 }
-            } catch (_) {}
+                return null;
+            };
 
-            // Provider 2: geolocation-db.com (HTTPS)
-            try {
+            const p2 = async () => {
                 const d = await fetchJson('https://geolocation-db.com/json/');
                 return toResult({
                     ip: d.IPv4,
@@ -91,10 +149,9 @@ const Utils = {
                     region: d.state,
                     region_code: 'N/A'
                 });
-            } catch (_) {}
+            };
 
-            // Provider 3: ipapi.co (HTTPS, may be CF-challenged; used as final fallback)
-            try {
+            const p3 = async () => {
                 const d = await fetchJson('https://ipapi.co/json/');
                 return toResult({
                     ip: d.ip,
@@ -104,13 +161,99 @@ const Utils = {
                     region: d.region,
                     region_code: d.region_code
                 });
+            };
+
+            const firstValid = (providers, timeoutMs) => new Promise((resolve) => {
+                let done = false;
+                const tryResolve = (val) => {
+                    if (!done && val && isValid(val)) {
+                        done = true;
+                        resolve(val);
+                    }
+                };
+                for (let i = 0; i < providers.length; i++) {
+                    try { providers[i]().then(tryResolve).catch(() => {}); } catch (_) {}
+                }
+                setTimeout(() => { if (!done) resolve(null); }, timeoutMs || 2000);
+            });
+
+            const first = await firstValid([p1, p3, p2, p0], 2000);
+            if (first && isValid(first)) {
+                const hasIp = first.ip && first.ip !== 'N/A';
+                const hasCountry = first.country && first.country !== 'N/A';
+                const hasCity = first.city && first.city !== 'N/A';
+                const hasRegion = first.region && first.region !== 'N/A';
+                if (hasIp && hasCountry && hasCity && hasRegion) return first;
+                const enrichers = [p1, p3, p2];
+                const merge = (a, b) => (a && a !== 'N/A') ? a : b;
+                let enriched = first;
+                for (let i = 0; i < enrichers.length; i++) {
+                    try {
+                        const r = await enrichers[i]();
+                        if (r) {
+                            enriched = toResult({
+                                ip: merge(enriched.ip, r.ip),
+                                country: merge(enriched.country, r.country),
+                                country_code: merge(enriched.country_code, r.country_code),
+                                city: merge(enriched.city, r.city),
+                                region: merge(enriched.region, r.region),
+                                region_code: merge(enriched.region_code, r.region_code)
+                            });
+                            const done = (enriched.ip && enriched.ip !== 'N/A') && (enriched.country && enriched.country !== 'N/A') && (enriched.city && enriched.city !== 'N/A') && (enriched.region && enriched.region !== 'N/A');
+                            if (done) break;
+                        }
+                    } catch (_) {}
+                }
+                if (!enriched.ip || enriched.ip === 'N/A') {
+                    // As a last resort, fill only IP via ipify
+                    try {
+                        const ipOnly = await this.getUserIp();
+                        if (ipOnly && ipOnly !== 'N/A') {
+                            enriched.ip = ipOnly;
+                            enriched.location = `${ipOnly} | ${enriched.country}(${enriched.country_code})`;
+                        }
+                    } catch(_) {}
+                }
+                try { if (isValid(enriched)) this.saveRecord('pc_user_loc', enriched); } catch (_) {}
+                return enriched;
+            }
+
+            try {
+                const r0 = await p0(); if (r0 && isValid(r0)) {
+                    if (!r0.ip || r0.ip === 'N/A') { try { r0.ip = await this.getUserIp(); } catch(_) {} }
+                    try { this.saveRecord('pc_user_loc', r0); } catch (_) {}
+                    return r0;
+                }
+            } catch (_) {}
+            try {
+                const r1 = await p1(); if (r1 && isValid(r1)) {
+                    if (!r1.ip || r1.ip === 'N/A') { try { r1.ip = await this.getUserIp(); } catch(_) {} }
+                    try { this.saveRecord('pc_user_loc', r1); } catch (_) {}
+                    return r1;
+                }
+            } catch (_) {}
+            try {
+                const r2 = await p2(); if (r2 && isValid(r2)) {
+                    if (!r2.ip || r2.ip === 'N/A') { try { r2.ip = await this.getUserIp(); } catch(_) {} }
+                    try { this.saveRecord('pc_user_loc', r2); } catch (_) {}
+                    return r2;
+                }
+            } catch (_) {}
+            try {
+                const r3 = await p3(); if (r3 && isValid(r3)) {
+                    if (!r3.ip || r3.ip === 'N/A') { try { r3.ip = await this.getUserIp(); } catch(_) {} }
+                    try { this.saveRecord('pc_user_loc', r3); } catch (_) {}
+                    return r3;
+                }
             } catch (_) {}
 
-            // If all providers failed
+            // If all providers failed, still try to populate IP via ipify
+            let ipOnly = 'N/A';
+            try { ipOnly = await this.getUserIp(); } catch (_) {}
             return {
-                location: 'N/A',
+                location: `${ipOnly} | N/A(N/A)`,
                 country_code: 'N/A',
-                ip: 'N/A',
+                ip: ipOnly || 'N/A',
                 region: 'N/A',
                 region_code: 'N/A',
                 regionName: 'N/A',
@@ -119,10 +262,12 @@ const Utils = {
             };
         } catch (error) {
             console.error('Error getting location:', error);
+            let ipOnly = 'N/A';
+            try { ipOnly = await this.getUserIp(); } catch (_) {}
             return {
-                location: 'N/A',
+                location: `${ipOnly} | N/A(N/A)`,
                 country_code: 'N/A',
-                ip: 'N/A',
+                ip: ipOnly || 'N/A',
                 region: 'N/A',
                 region_code: 'N/A',
                 regionName: 'N/A',

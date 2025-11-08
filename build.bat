@@ -15,6 +15,7 @@ mkdir dist\public
 mkdir dist\public\js
 mkdir dist\public\styles
 mkdir dist\public\meta
+mkdir dist\public\i18n
 
 REM Check if dependencies are installed
 where terser >nul 2>nul
@@ -35,17 +36,23 @@ echo   Step 1: Obfuscating JavaScript
 echo ========================================
 echo.
 
-echo [1/4] Obfuscating config.js...
+echo [1/6] Obfuscating config.js...
 call javascript-obfuscator public/js/config.js --output dist/public/js/config.js --compact true --control-flow-flattening true --dead-code-injection true --string-array true --string-array-encoding base64 --unicode-escape-sequence true
 
-echo [2/4] Obfuscating utils.js...
+echo [2/6] Obfuscating utils.js...
 call javascript-obfuscator public/js/utils.js --output dist/public/js/utils.js --compact true --control-flow-flattening true --dead-code-injection true --string-array true --string-array-encoding base64 --unicode-escape-sequence true
 
-echo [3/4] Obfuscating modal.js...
+echo [3/6] Obfuscating modal.js...
 call javascript-obfuscator public/js/modal.js --output dist/public/js/modal.js --compact true --control-flow-flattening true --dead-code-injection true --string-array true --string-array-encoding base64
 
-echo [4/4] Obfuscating app.js...
+echo [4/6] Obfuscating app.js...
 call javascript-obfuscator public/js/app.js --output dist/public/js/app.js --compact true --control-flow-flattening true --dead-code-injection true --string-array true --string-array-encoding base64
+
+echo [5/6] Obfuscating i18n.js...
+call javascript-obfuscator public/js/i18n.js --output dist/public/js/i18n.js --compact true --control-flow-flattening true --string-array true --string-array-encoding base64
+
+echo [6/6] Obfuscating slug.js...
+call javascript-obfuscator public/js/slug.js --output dist/public/js/slug.js --compact true --control-flow-flattening true --string-array true --string-array-encoding base64
 
 echo.
 echo ========================================
@@ -70,6 +77,11 @@ xcopy public\*.svg dist\public\ /Y /Q >nul 2>&1
 
 echo [COPY] Copying meta folder...
 xcopy public\meta\*.* dist\public\meta\ /Y /Q >nul 2>&1
+
+echo [COPY] Copying i18n folder...
+if exist public\i18n (
+    xcopy public\i18n\*.* dist\public\i18n\ /E /I /Y /Q >nul 2>&1
+)
 
 echo [COPY] Copying fonts...
 if exist public\fonts (

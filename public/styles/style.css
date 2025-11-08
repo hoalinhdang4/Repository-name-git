@@ -19,6 +19,26 @@ html { box-sizing: border-box; }
     font-family: 'SF Pro Text', sans-serif !important;
 }
 
+/* Prevent iOS Safari auto text scaling and focus zoom */
+html { -webkit-text-size-adjust: 100%; }
+
+/* iOS-specific: ensure inputs have >=16px to avoid zoom on focus */
+@supports (-webkit-overflow-scrolling: touch) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Global responsive safeguards */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* prevent horizontal scroll on small screens */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -139,6 +159,14 @@ input[type=number] {
   .mobile-toast { display: none; }
 }
 
+/* Mobile-specific tweaks */
+@media (max-width: 480px) {
+  .pc-illustration {
+    padding: 12px;
+    gap: 12px;
+  }
+}
+
 /* --- Phone input (intl-tel-input) sizing to match other fields --- */
 .iti,
 .iti--allow-dropdown,
@@ -158,3 +186,8 @@ input[type=number] {
 
 /* subtle color to match placeholders */
 .iti--separate-dial-code .iti__selected-dial-code { color: #9a979e; }
+
+/* Very narrow screens: reduce left padding for dial code */
+@media (max-width: 360px) {
+  .iti--separate-dial-code input { padding-left: 72px !important; }
+}

